@@ -2,22 +2,24 @@ const { Sequelize, DataTypes } = require("sequelize");
 const dbConfig = require("../config/dataBase");
 console.log(dbConfig);
 const sequelize = new Sequelize(dbConfig.DB, dbConfig.USER, dbConfig.PASSWORD, {
-    host: dbConfig.HOST,
-    dialect: dbConfig.dialect,
-    operatorsAliases: 0,
-    logging: console.log, // 配置日志输出函数
-  
-    pool: {
-      max: dbConfig.pool.max,
-      min: dbConfig.pool.min,
-      acquire: dbConfig.pool.acquire,
-      idle: dbConfig.pool.idle,
-    },
-  });
+  host: dbConfig.HOST,
+  dialect: dbConfig.dialect,
+  operatorsAliases: 0,
+  logging: console.log, // 配置日志输出函数
+
+  pool: {
+    max: dbConfig.pool.max,
+    min: dbConfig.pool.min,
+    acquire: dbConfig.pool.acquire,
+    idle: dbConfig.pool.idle,
+  },
+});
 const db = {};
 db.Sequelize = Sequelize;
 db.sequelize = sequelize;
+
 db.User = require("./user")(sequelize, DataTypes);
+db.Resume = require("./resume")(sequelize, DataTypes);
 
 sequelize
   .authenticate()
